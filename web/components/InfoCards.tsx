@@ -1,5 +1,3 @@
-"use client";
-
 const CARDS = [
   {
     num: "01",
@@ -97,56 +95,20 @@ export default function InfoCards() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {CARDS.map((card) => {
-        const { color } = card;
-        return (
+                return (
           <div
             key={card.num}
-            className="group relative overflow-hidden rounded-2xl p-5 transition-all duration-300"
-            style={{
-              background:  "var(--surface-1)",
-              border:      `1px solid ${color.cardBorder}`,
-              boxShadow:   "none",
-            }}
-            onMouseEnter={e => {
-              const el = e.currentTarget as HTMLDivElement;
-              el.style.border     = `1px solid ${color.hoverBorder}`;
-              el.style.boxShadow  = `0 8px 40px ${color.glow}`;
-              el.style.background = "var(--surface-2)";
-            }}
-            onMouseLeave={e => {
-              const el = e.currentTarget as HTMLDivElement;
-              el.style.border     = `1px solid ${color.cardBorder}`;
-              el.style.boxShadow  = "none";
-              el.style.background = "var(--surface-1)";
-            }}
+            className="rounded-xl border border-black/[0.09] bg-white p-5 dark:border-white/[0.08] dark:bg-white/[0.03]"
           >
-            {/* top accent line */}
-            <div className="absolute inset-x-0 top-0 h-[2px] rounded-t-2xl" style={{ background: color.bar }} />
-
-            <div className="mb-5 flex items-start justify-between">
-              <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                style={{
-                  backgroundColor: color.iconBg,
-                  border:          `1px solid ${color.iconBorder}`,
-                  color:           color.iconColor,
-                }}
-              >
-                <card.Icon />
-              </div>
-              <span
-                className="font-mono text-xs font-bold tabular-nums"
-                style={{ color: color.num, opacity: 0.5 }}
-              >
-                {card.num}
-              </span>
+            <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.08] text-stone-600 dark:border-white/[0.1] dark:text-stone-300">
+              <card.Icon />
             </div>
 
             <p className="mb-2.5 text-sm font-bold leading-snug text-stone-800 dark:text-stone-100">
               {card.title}
             </p>
 
-            <p className="text-sm leading-relaxed text-stone-500">
+            <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
               {card.body}
             </p>
           </div>

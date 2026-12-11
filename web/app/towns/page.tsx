@@ -7,14 +7,14 @@ export const revalidate = 86400;
 const currentYear = new Date().getFullYear();
 
 export const metadata: Metadata = {
-  title: `All Towns | EPRA Fuel Prices in Kenya ${currentYear}`,
+  title: `Fuel Prices in Every Kenyan Town (${currentYear}): A to Z`,
   description:
     `Browse EPRA maximum pump prices for Super Petrol, Diesel, and Kerosene in every town across Kenya. Pick a town to see its current fuel prices and price history.`,
   alternates: {
     canonical: "https://fuelkenya.com/towns"
   },
   openGraph: {
-    title: `All Towns | EPRA Fuel Prices in Kenya ${currentYear}`,
+    title: `Fuel Prices in Every Kenyan Town (${currentYear}): A to Z`,
     description:
       "Browse EPRA maximum pump prices for Super Petrol, Diesel, and Kerosene in every town across Kenya.",
     url: "https://fuelkenya.com/towns",
