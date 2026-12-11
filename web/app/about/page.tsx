@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "About FuelKenya | Where our fuel price data comes from",
+export const metadata: Metadata = pageMeta({
+  title: "About FuelKenya: Where Our Fuel Price Data Comes From",
   description:
-    "FuelKenya publishes the official EPRA maximum pump prices for every town in Kenya. Learn where the data comes from, how often it updates and how to contact us.",
-  alternates: { canonical: "https://fuelkenya.com/about" }
-};
+    "FuelKenya publishes the official EPRA maximum pump prices for every town in Kenya. A HubPane product. Learn where the data comes from, how often it updates and how to contact us.",
+  path: "/about",
+});
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

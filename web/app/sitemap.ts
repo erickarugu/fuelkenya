@@ -55,6 +55,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/data`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${baseUrl}/map`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${baseUrl}/fuel-cost-calculator`, lastModified, changeFrequency: "monthly" as const, priority: 0.6 },
+    { url: `${baseUrl}/new-fuel-prices`, lastModified, changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: `${baseUrl}/cheapest-fuel`, lastModified, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${baseUrl}/fuel-price-history`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 },
+    { url: `${baseUrl}/matatu-fuel-cost`, lastModified, changeFrequency: "monthly" as const, priority: 0.6 },
+    { url: `${baseUrl}/boda-boda-fuel-cost`, lastModified, changeFrequency: "monthly" as const, priority: 0.6 },
     { url: `${baseUrl}/about`, changeFrequency: "yearly" as const, priority: 0.4 },
     ...townUrls,
     ...reviewUrls

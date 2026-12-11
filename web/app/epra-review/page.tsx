@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import AlertSignup from "@/components/AlertSignup";
 import { fetchCycles, reviewSlug } from "@/lib/api";
@@ -6,12 +7,12 @@ import { monthLabel, shortDate } from "@/lib/review";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "EPRA Monthly Fuel Price Reviews, 2010 to Today",
   description:
     "Every EPRA (and earlier ERC) monthly pump price review in Kenya: what petrol, diesel and kerosene cost in each town, cycle by cycle, since December 2010.",
-  alternates: { canonical: "https://fuelkenya.com/epra-review" }
-};
+  path: "/epra-review",
+});
 
 const card =
   "rounded-xl border border-black/[0.08] dark:border-white/[0.07] bg-white dark:bg-white/[0.025] px-6 py-5";
