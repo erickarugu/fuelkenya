@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import TownPriceMap from "@/components/TownPriceMap";
 import { fetchLatestPrices } from "@/lib/api";
 import { formatCycle } from "@/lib/cycle";
@@ -7,12 +8,12 @@ import { toMapTowns } from "@/lib/mapData";
 // Same refresh window as the price data; an upload also clears it via /api/revalidate.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Kenya Fuel Price Map: Petrol, Diesel and Kerosene by Town",
+export const metadata: Metadata = pageMeta({
+  title: "Kenya Fuel Price Map: Every Town's Petrol Price",
   description:
-    "Map of the official EPRA maximum pump prices for Super Petrol, Diesel and Kerosene in every town in Kenya. See where fuel is cheapest and dearest.",
-  alternates: { canonical: "https://fuelkenya.com/map" },
-};
+    "Map of the official EPRA maximum pump prices for petrol, diesel and kerosene in every town in Kenya. See where fuel is cheapest and dearest.",
+  path: "/map",
+});
 
 export default async function MapPage() {
   const latest = await fetchLatestPrices();

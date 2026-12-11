@@ -16,3 +16,25 @@ export function changeWords(current: number, previous: number | null) {
   if (d === 0) return "unchanged";
   return `${d > 0 ? "up" : "down"} KSh ${Math.abs(d).toFixed(2)}`;
 }
+
+/**
+ * Metadata for one page: title, description, canonical URL and a matching
+ * share preview. Pages that set only a title would otherwise inherit the
+ * homepage's og:url and og:title, so links shared on WhatsApp showed the
+ * wrong page.
+ */
+export function pageMeta({ title, description, path, type = "website" }: {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+}) {
+  const url = `https://fuelkenya.com${path === "/" ? "" : path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type, siteName: "FuelKenya", locale: "en_KE" },
+    twitter: { card: "summary_large_image" as const, title, description },
+  };
+}

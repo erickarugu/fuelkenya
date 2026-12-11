@@ -11,8 +11,9 @@ import AnimatedTownSection from "@/components/AnimatedTownSection";
 import TownLinks from "@/components/TownLinks";
 import AlertSignup from "@/components/AlertSignup";
 import TownPriceMap from "@/components/TownPriceMap";
+import ShareButtons from "@/components/ShareButtons";
 import { toMapTowns } from "@/lib/mapData";
-import { fetchHistory, fetchLatestPrices, fetchTowns } from "@/lib/api";
+import { fetchHistory, fetchLatestPrices, fetchTowns, slugifyTown } from "@/lib/api";
 import { formatCycle, formatDayMonth, formatMonthYear } from "@/lib/cycle";
 import { changeWords, searchMonth } from "@/lib/seo";
 
@@ -376,6 +377,15 @@ export default async function Page({ searchParams }: Props) {
             </div>
           </AnimatedTownSection>
           {latest && <SourceNote validFrom={latest.valid_from} validTo={latest.valid_to} />}
+          {latest && (
+            <div className="mt-4">
+              <ShareButtons
+                text={`Fuel prices in ${town} (EPRA, to ${formatDayMonth(latest.valid_to)}): petrol KSh ${latest.super_petrol.toFixed(2)}, diesel KSh ${latest.diesel.toFixed(2)}, kerosene KSh ${latest.kerosene.toFixed(2)} per litre.`}
+                url={`https://fuelkenya.com/town/${slugifyTown(town)}`}
+                label="Share these prices"
+              />
+            </div>
+          )}
         </div>
 
         {/* ── Next review ────────────────────────────────────────────────────── */}
@@ -425,9 +435,13 @@ export default async function Page({ searchParams }: Props) {
         <SectionHeader label="More from FuelKenya" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { href: `/fuel-cost-calculator?town=${encodeURIComponent(town)}`, title: "Fuel cost calculator", body: "Work out what a trip will cost at today's prices." },
+            { href: "/new-fuel-prices", title: "New fuel prices", body: "What EPRA changed in its latest review." },
+            { href: "/cheapest-fuel", title: "Cheapest fuel", body: "All towns ranked, cheapest to dearest." },
             { href: "/map", title: "Price map", body: "Every town's price on one map of Kenya." },
-            { href: "/epra-review", title: "Monthly reviews", body: "Each EPRA review since 2010, town by town." },
+            { href: "/fuel-price-history", title: "Prices by year", body: "How fuel prices have moved since 2010." },
+            { href: `/fuel-cost-calculator?town=${encodeURIComponent(town)}`, title: "Trip cost calculator", body: "What a journey will cost at today's prices." },
+            { href: `/matatu-fuel-cost?town=${encodeURIComponent(town)}`, title: "Matatu fuel cost", body: "Daily, weekly and monthly diesel cost." },
+            { href: `/boda-boda-fuel-cost?town=${encodeURIComponent(town)}`, title: "Boda boda fuel cost", body: "Daily petrol cost and cost per kilometre." },
             { href: "/data", title: "Data and API", body: "Download the full history or embed a chart." },
           ].map((t) => (
             <Link

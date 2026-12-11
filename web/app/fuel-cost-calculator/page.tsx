@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMeta, searchMonth } from "@/lib/seo";
 import FuelEstimator from "@/components/FuelEstimator";
 import SearchBar from "@/components/SearchBar";
 import { fetchLatestPrices, fetchTowns } from "@/lib/api";
 import { formatCycle } from "@/lib/cycle";
 
-export const metadata: Metadata = {
-  title: "Fuel Cost Calculator Kenya: Trip Cost at Today's EPRA Prices",
-  description:
-    "Work out what a trip will cost in fuel at today's official EPRA pump price in your town. Enter the distance and your car's consumption.",
-  alternates: { canonical: "https://fuelkenya.com/fuel-cost-calculator" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMeta({
+    title: `Fuel Cost Calculator Kenya (${searchMonth()})`,
+    description:
+      "Work out what a trip will cost in fuel at today's official EPRA pump price in your town. Enter the distance and your car's consumption.",
+    path: "/fuel-cost-calculator",
+  });
+}
 
 type Props = { searchParams?: { town?: string | string[] } };
 

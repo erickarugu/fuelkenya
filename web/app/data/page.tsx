@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { EXPORT_CSV_URL, EXPORT_JSON_URL, fetchExport, fetchTowns, type ExportRow } from "@/lib/api";
 import EmbedBuilder from "@/components/EmbedBuilder";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Kenya Fuel Price Data: Free Download and API",
   description:
-    "Free download of official EPRA and ERC maximum pump prices for Super Petrol, Diesel and Kerosene in every Kenyan town, monthly since December 2010. CSV and JSON, CC BY 4.0, plus a free price chart to embed on your site.",
-  alternates: { canonical: "https://fuelkenya.com/data" },
-  openGraph: {
-    title: "Kenya Fuel Price Data: Download or Embed | FuelKenya",
-    description:
-      "Official EPRA/ERC maximum pump prices for every Kenyan town since 2010. CSV and JSON, CC BY 4.0, or embed a live chart.",
-    url: "https://fuelkenya.com/data",
-    type: "website"
-  }
-};
+    "Free download of official EPRA pump prices for petrol, diesel and kerosene in every Kenyan town, monthly since 2010. CSV and JSON under CC BY 4.0, plus a chart to embed.",
+  path: "/data",
+});
 
 type YearSummary = { year: string; cycles: number; full: number; major: number; towns: number };
 
