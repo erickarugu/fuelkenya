@@ -1,3 +1,4 @@
+import { changeWords, searchMonth } from "@/lib/seo";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -139,16 +140,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cycleMonth = currentCycle
     ? formatMonthYear(currentCycle.valid_from)
     : String(new Date().getFullYear());
-  const title = `${town} Fuel Prices Today: Petrol & Diesel | EPRA ${cycleMonth}`;
+  const title = `${town} Fuel Prices Today (${searchMonth()}): Petrol & Diesel`;
 
   // Lead with what changed and what else the page offers. Listing all three
   // prices in the snippet answered the search on Google, so nobody clicked.
   let description: string;
   if (latest) {
     description =
-      `Petrol in ${town} is ${describeChange(latest.super_petrol, previous?.super_petrol ?? null)} ` +
-      `per litre until ${formatDayMonth(latest.valid_to)}. See diesel and kerosene, ` +
-      `how ${town} compares with the cheapest town` +
+      `Petrol in ${town} is ${changeWords(latest.super_petrol, previous?.super_petrol ?? null)} this cycle; ` +
+      `EPRA sets new prices on ${formatDayMonth(latest.valid_to)}. See all three prices, ` +
+      `how ${town} compares with nearby towns` +
       (firstYear && firstYear < String(new Date().getFullYear())
         ? `, and price history back to ${firstYear}.`
         : `, and its price history.`);

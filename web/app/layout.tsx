@@ -1,3 +1,4 @@
+import SiteChrome from "@/components/SiteChrome";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
@@ -121,14 +122,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Set dark/light class before first paint to avoid flash */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('fk-theme');if(!t||t==='dark'){document.documentElement.classList.add('dark')}else if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.toggle('dark',window.matchMedia('(prefers-color-scheme:dark)').matches)}}catch(e){document.documentElement.classList.add('dark')}`
+            __html: `try{var t=localStorage.getItem('fk-theme');if(t==='dark'){document.documentElement.classList.add('dark')}else if(t==='system'){document.documentElement.classList.toggle('dark',window.matchMedia('(prefers-color-scheme:dark)').matches)}else{document.documentElement.classList.remove('dark')}}catch(e){}`
           }}
         />
       </head>
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}
       >
-        {children}
+        <SiteChrome>{children}</SiteChrome>
         <Script
           defer
           data-site-id="31d533da77de"

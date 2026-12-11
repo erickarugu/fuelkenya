@@ -58,7 +58,7 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    const stored = (localStorage.getItem("fk-theme") as Theme | null) ?? "dark";
+    const stored = (localStorage.getItem("fk-theme") as Theme | null) ?? "light";
     setTheme(stored);
 
     // Keep system mode in sync when OS preference changes

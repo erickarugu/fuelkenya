@@ -47,7 +47,7 @@ export default function AlertSignup({ town, source }: AlertSignupProps) {
   }
 
   return (
-    <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] px-6 py-5">
+    <div className="rounded-xl border border-black/[0.09] bg-white px-5 py-6 dark:border-white/[0.08] dark:bg-white/[0.03] sm:px-6">
       <h2 className="text-lg font-bold text-stone-900 dark:text-white">
         Get new fuel prices on the 14th
       </h2>
@@ -71,7 +71,7 @@ export default function AlertSignup({ town, source }: AlertSignupProps) {
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="min-w-0 flex-1 rounded-full border border-black/[0.1] dark:border-white/[0.1] bg-white dark:bg-black/30 px-4 py-2.5 text-sm text-stone-900 dark:text-stone-100 outline-none focus:border-emerald-500"
+            className="min-w-0 flex-1 rounded-md border border-black/[0.1] dark:border-white/[0.1] bg-white dark:bg-black/30 px-4 py-2.5 text-sm text-stone-900 dark:text-stone-100 outline-none focus:border-emerald-500"
           />
           {/* Honeypot for bots; hidden from people and screen readers. */}
           <input
@@ -87,7 +87,7 @@ export default function AlertSignup({ town, source }: AlertSignupProps) {
           <button
             type="submit"
             disabled={state === "sending"}
-            className="rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
+            className="rounded-md bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 disabled:opacity-60"
           >
             {state === "sending" ? "Signing up…" : "Alert me"}
           </button>

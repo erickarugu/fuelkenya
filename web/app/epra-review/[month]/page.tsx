@@ -65,14 +65,14 @@ function headline(rows: PriceRecord[], prev: Map<string, PriceRecord>) {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { month } = await params;
   const data = await loadMonth(month).catch(() => null);
-  if (!data) return { title: "EPRA review not found | FuelKenya", robots: { index: false } };
+  if (!data) return { title: "EPRA review not found", robots: { index: false } };
   const label = monthLabel(month);
   const { cycle, rows } = data.periods[0];
   const h = headline(rows, byTown(data.prevRows));
   const summary = h
     ? `Petrol in ${h.town} is ${describeChange(h.dPetrol)} at ${ksh(h.petrol)}, diesel ${describeChange(h.dDiesel)} at ${ksh(h.diesel)}.`
     : "";
-  const title = `EPRA Fuel Prices ${label}: ${rows.length} Towns | FuelKenya`;
+  const title = `EPRA Fuel Prices ${label}: What Changed in ${rows.length} Towns`;
   const description = `EPRA maximum pump prices from ${shortDate(cycle.valid_from)} to ${shortDate(cycle.valid_to)}. ${summary} See every town and what changed.`;
   const url = `https://fuelkenya.com/epra-review/${month}`;
   return {

@@ -119,7 +119,7 @@ body {
 }
 
 .dark body {
-  background: #080808;
+  background: #0b0b0c;
   color: #efefef;
 }
 
@@ -171,44 +171,11 @@ body {
 
 /* ── Utilities ────────────────────────────────────────────────────────────── */
 @layer utilities {
-  .page-bg {
-    background-image:
-      radial-gradient(ellipse 90% 55% at 50% -5%, rgba(0, 166, 81, 0.06) 0%, transparent 65%),
-      radial-gradient(ellipse 55% 40% at 95% 105%, rgba(187, 0, 39, 0.04) 0%, transparent 60%);
-  }
-
-  .dark .page-bg {
-    background-image:
-      radial-gradient(ellipse 90% 55% at 50% -5%, rgba(0, 166, 81, 0.09) 0%, transparent 65%),
-      radial-gradient(ellipse 55% 40% at 95% 105%, rgba(187, 0, 39, 0.06) 0%, transparent 60%);
-  }
-
-  /* Background grid drawn on a masked layer so it fades with distance from
-     the top centre (still faintly visible lower down) instead of solid lines. isolation keeps the
-     z-index:-1 layer above the page background but below the content. */
+  /* Kept as no-ops: several pages still carry these class names. The site
+     now uses a plain background, which reads as more credible. */
+  .page-bg,
   .grid-bg {
     position: relative;
-    isolation: isolate;
-  }
-
-  .grid-bg::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 140% 100% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.15) 100%);
-    mask-image: radial-gradient(ellipse 140% 100% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.15) 100%);
-  }
-
-  .dark .grid-bg::before {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
   }
 
   .live-dot {
@@ -259,3 +226,35 @@ body {
 .dark .dark\:text-stone-600 { color: #bab5b0; }
 .dark .text-stone-700,
 .dark .dark\:text-stone-700 { color: #d6d2ce; }
+
+/* ── Town price map ───────────────────────────────────────────────────────── */
+.fk-map.leaflet-container {
+  background: #e8eef2;
+  font-family: inherit;
+}
+.dark .fk-map.leaflet-container {
+  background: #111214;
+}
+.leaflet-tooltip.fk-pin-label {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1c1917;
+  font-variant-numeric: tabular-nums;
+}
+.leaflet-tooltip.fk-pin-label::before { display: none; }
+.fk-pin-label .fk-pin-town { font-weight: 500; color: #57534e; }
+.dark .leaflet-tooltip.fk-pin-label {
+  background: rgba(24, 24, 27, 0.92);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fafafa;
+}
+.dark .fk-pin-label .fk-pin-town { color: #a8a29e; }
+.leaflet-tooltip.fk-county-tip {
+  font-size: 11px;
+  color: #78716c;
+}

@@ -22,8 +22,8 @@ function DieselIcon({ size = 18 }: { size?: number }) {
 }
 
 const FUELS = [
-  { key: "super_petrol" as const, label: "Super Petrol", color: "#10b981", rgb: "16,185,129",  Icon: PetrolIcon },
-  { key: "diesel"       as const, label: "Diesel",       color: "#60a5fa", rgb: "96,165,250",  Icon: DieselIcon },
+  { key: "super_petrol" as const, label: "Super Petrol", color: "#059669", rgb: "5,150,105",  Icon: PetrolIcon },
+  { key: "diesel"       as const, label: "Diesel",       color: "#0284c7", rgb: "2,132,199",  Icon: DieselIcon },
 ];
 
 type FuelKey = typeof FUELS[number]["key"];
@@ -65,8 +65,8 @@ export default function FuelEstimator({ petrolPrice, dieselPrice, town }: Props)
     <div
       className="overflow-hidden rounded-2xl transition-all duration-500"
       style={{
-        background:  `radial-gradient(ellipse 80% 40% at 50% 0%, rgba(${fuel.rgb},0.06) 0%, transparent 70%), var(--surface-1)`,
-        border:      `1px solid rgba(${fuel.rgb},0.16)`,
+        background:  "var(--surface-1)",
+        border:      "1px solid var(--border-2)",
       }}
     >
 
@@ -86,7 +86,7 @@ export default function FuelEstimator({ petrolPrice, dieselPrice, town }: Props)
                 style={{
                   background:  active ? `rgba(${f.rgb},0.10)` : "var(--surface-2)",
                   border:      `1px solid ${active ? `rgba(${f.rgb},0.28)` : "var(--border-2)"}`,
-                  boxShadow:   active ? `0 0 28px rgba(${f.rgb},0.10)` : "none",
+                  boxShadow:   "none",
                 }}
               >
                 <div className="mb-3 flex w-full items-center justify-between">
@@ -200,11 +200,10 @@ export default function FuelEstimator({ petrolPrice, dieselPrice, town }: Props)
           <div
             className="overflow-hidden rounded-xl transition-all duration-500"
             style={{
-              background: `linear-gradient(135deg, rgba(${fuel.rgb},0.10) 0%, rgba(${fuel.rgb},0.03) 100%)`,
+              background: `rgba(${fuel.rgb},0.05)`,
               border:     `1px solid rgba(${fuel.rgb},0.22)`,
             }}
           >
-            <div className="h-[2px]" style={{ background: `linear-gradient(90deg, ${fuel.color} 0%, transparent 70%)` }} />
 
             <div className="p-5">
               <div className="mb-4 grid grid-cols-2 gap-6">

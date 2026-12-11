@@ -15,9 +15,9 @@ interface RegionVarianceProps {
 }
 
 const FUELS = [
-  { key: "super_petrol" as const, label: "Petrol",   color: "#10b981", rgb: "16,185,129"  },
-  { key: "diesel"       as const, label: "Diesel",   color: "#60a5fa", rgb: "96,165,250"  },
-  { key: "kerosene"     as const, label: "Kerosene", color: "#fbbf24", rgb: "251,191,36"  },
+  { key: "super_petrol" as const, label: "Petrol",   color: "#059669", rgb: "5,150,105"  },
+  { key: "diesel"       as const, label: "Diesel",   color: "#0284c7", rgb: "2,132,199"  },
+  { key: "kerosene"     as const, label: "Kerosene", color: "#d97706", rgb: "217,119,6"  },
 ];
 
 export default function RegionVariance({ overview, activeTown }: RegionVarianceProps) {
@@ -105,21 +105,21 @@ export default function RegionVariance({ overview, activeTown }: RegionVarianceP
         return (
           <div
             key={town.name}
-            className="group flex items-center gap-4 border-b border-black/[0.04] dark:border-white/[0.04] px-5 py-3.5 last:border-0 transition-colors duration-150"
+            className="group flex items-center gap-3 border-b border-black/[0.04] dark:border-white/[0.04] px-4 py-3.5 sm:gap-4 sm:px-5 last:border-0 transition-colors duration-150"
             style={{ background: isActive ? `rgba(${fuel.rgb},0.04)` : undefined }}
           >
-            <span className="w-4 shrink-0 text-center text-xs font-black tabular-nums text-stone-400 dark:text-stone-600">
+            <span className="w-4 shrink-0 text-center text-xs font-medium tabular-nums text-stone-400 dark:text-stone-600">
               {rank + 1}
             </span>
 
-            <div className="w-24 shrink-0">
-              <div className="flex items-center gap-1.5">
-                <span className={`text-sm font-semibold ${isActive ? "text-stone-900 dark:text-white" : "text-stone-700 dark:text-stone-300"}`}>
+            <div className="min-w-0 flex-1 sm:w-28 sm:flex-none">
+              <div className="flex min-w-0 items-center gap-1.5">
+                <span className={`truncate text-sm font-medium ${isActive ? "text-stone-900 dark:text-white" : "text-stone-700 dark:text-stone-300"}`}>
                   {town.name}
                 </span>
                 {isActive && (
                   <span
-                    className="rounded-full px-1.5 py-0.5 text-xs font-black uppercase tracking-wide"
+                    className="shrink-0 rounded px-1.5 py-0.5 text-xs font-medium"
                     style={{ background: `rgba(${fuel.rgb},0.14)`, color: fuel.color }}
                   >
                     you
@@ -131,34 +131,34 @@ export default function RegionVariance({ overview, activeTown }: RegionVarianceP
               )}
             </div>
 
-            <div className="flex-1">
+            <div className="hidden flex-1 sm:block">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05] dark:bg-white/[0.04]">
                 <div
                   className="h-full rounded-full transition-all duration-700"
                   style={{
                     width:      `${barFill}%`,
-                    background: isBest ? fuel.color : `rgba(${fuel.rgb},0.55)`,
+                    background: isBest ? fuel.color : `rgba(${fuel.rgb},0.45)`,
                   }}
                 />
               </div>
             </div>
 
-            <div className="w-24 shrink-0 text-right">
-              <span className="text-xs font-medium text-stone-500">KSh </span>
-              <span className="text-sm font-bold tabular-nums text-stone-800 dark:text-stone-200">{price.toFixed(2)}</span>
+            <div className="shrink-0 text-right sm:w-24">
+              <span className="hidden text-xs font-medium text-stone-500 sm:inline">KSh </span>
+              <span className="text-sm font-semibold tabular-nums text-stone-800 dark:text-stone-200">{price.toFixed(2)}</span>
             </div>
 
-            <div className="w-20 shrink-0 text-right">
+            <div className="w-16 shrink-0 text-right sm:w-20">
               {isBest ? (
                 <span
-                  className="rounded-full px-2 py-0.5 text-xs font-bold"
+                  className="rounded px-2 py-0.5 text-xs font-medium"
                   style={{ background: `rgba(${fuel.rgb},0.12)`, color: fuel.color }}
                 >
-                  best
+                  Lowest
                 </span>
               ) : (
                 <span className="text-xs font-semibold tabular-nums text-stone-400 dark:text-stone-500">
-                  +KSh {delta.toFixed(2)}
+                  +{delta.toFixed(2)}
                 </span>
               )}
             </div>
@@ -168,7 +168,7 @@ export default function RegionVariance({ overview, activeTown }: RegionVarianceP
 
       {/* ── footer ── */}
       <div
-        className="flex flex-wrap items-center justify-between gap-y-1 px-5 py-3.5 text-xs"
+        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3.5 text-xs sm:px-5"
         style={{ borderTop: `1px solid rgba(${fuel.rgb},0.07)` }}
       >
         <div className="flex items-center gap-1.5 text-stone-500">

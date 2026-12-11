@@ -3,9 +3,9 @@
 import { useEpraCycle } from "@/lib/useEpraCycle";
 
 export default function ReviewDayBanner({ latestValidFrom }: { latestValidFrom?: string | null }) {
-  const { isLive, isReviewDay } = useEpraCycle(latestValidFrom);
+  const cycle = useEpraCycle(latestValidFrom);
 
-  if (isLive || !isReviewDay) return null;
+  if (!cycle || cycle.isLive || !cycle.isReviewDay) return null;
 
   return (
     <div className="relative overflow-hidden border-b border-amber-400/50 bg-amber-200/90 dark:bg-amber-500/25 backdrop-blur-xl">

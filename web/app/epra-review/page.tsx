@@ -7,7 +7,7 @@ import { monthLabel, shortDate } from "@/lib/review";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "EPRA Monthly Fuel Price Reviews, 2010 to Today | FuelKenya",
+  title: "EPRA Monthly Fuel Price Reviews, 2010 to Today",
   description:
     "Every EPRA (and earlier ERC) monthly pump price review in Kenya: what petrol, diesel and kerosene cost in each town, cycle by cycle, since December 2010.",
   alternates: { canonical: "https://fuelkenya.com/epra-review" }

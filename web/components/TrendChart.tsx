@@ -56,9 +56,9 @@ interface TrendChartProps {
 }
 
 const SERIES = [
-  { key: "super_petrol" as const, label: "Super Petrol", color: "#10b981", rgb: [16, 185, 129] as [number, number, number] },
-  { key: "diesel"       as const, label: "Diesel",       color: "#60a5fa", rgb: [96, 165, 250] as [number, number, number] },
-  { key: "kerosene"     as const, label: "Kerosene",     color: "#fbbf24", rgb: [251, 191,  36] as [number, number, number] },
+  { key: "super_petrol" as const, label: "Super Petrol", color: "#059669", rgb: [5, 150, 105] as [number, number, number] },
+  { key: "diesel"       as const, label: "Diesel",       color: "#0284c7", rgb: [2, 132, 199] as [number, number, number] },
+  { key: "kerosene"     as const, label: "Kerosene",     color: "#d97706", rgb: [217, 119, 6] as [number, number, number] },
 ];
 
 const DURATIONS = [
@@ -74,8 +74,8 @@ type DurLabel = typeof DURATIONS[number]["label"];
 
 function makeGradient(ctx: CanvasRenderingContext2D, r: number, g: number, b: number, h: number) {
   const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0,    `rgba(${r},${g},${b},0.20)`);
-  grad.addColorStop(0.55, `rgba(${r},${g},${b},0.05)`);
+  grad.addColorStop(0,    `rgba(${r},${g},${b},0.10)`);
+  grad.addColorStop(0.55, `rgba(${r},${g},${b},0.03)`);
   grad.addColorStop(1,    `rgba(${r},${g},${b},0)`);
   return grad;
 }
@@ -335,7 +335,7 @@ export default function TrendChart({ history, initialDuration, onDurationChange,
                   </div>
 
                   <div className="mb-4 flex items-baseline gap-1.5">
-                    <span className="font-mono text-[1.7rem] font-black leading-none tabular-nums text-stone-900 dark:text-stone-100">
+                    <span className="text-[1.6rem] font-semibold leading-none tabular-nums text-stone-900 dark:text-stone-100">
                       {s.current.toFixed(2)}
                     </span>
                     <span className="text-xs font-medium text-stone-500">KSh / litre</span>
