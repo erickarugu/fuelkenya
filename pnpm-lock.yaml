@@ -41,6 +41,9 @@ importers:
 
   web:
     dependencies:
+      '@datarevly/node':
+        specifier: ^0.1.0
+        version: 0.1.0
       chart.js:
         specifier: ^4.4.0
         version: 4.5.1
@@ -100,6 +103,10 @@ packages:
 
   '@braintree/sanitize-url@6.0.4':
     resolution: {integrity: sha512-s3jaWicZd0pkP0jf5ysyHUI/RE7MHos6qlToFcGWXVp+ykHOy77OUMrfbgJ9it2C5bow7OIQwYYaHjk9XlBQ2A==}
+
+  '@datarevly/node@0.1.0':
+    resolution: {integrity: sha512-Y/Ng8KHwkaXPxY1asSXk5ReSkQg8K9KK2Mts/8lQ+ScZUXoYNt8BzNqswYTgctdYzYzcYSZKMOelGl+HHhBLxg==}
+    engines: {node: '>=18'}
 
   '@emnapi/runtime@1.11.1':
     resolution: {integrity: sha512-vgj7R3y3Wgx24IQaGPA/R6YFXLHVMOZ0uVEyIQPaWs+rd1AzfEMXlAC22FYwO1XkKR6NPsq7mUandH8oIRdZFw==}
@@ -2098,6 +2105,8 @@ snapshots:
   '@babel/runtime@7.29.7': {}
 
   '@braintree/sanitize-url@6.0.4': {}
+
+  '@datarevly/node@0.1.0': {}
 
   '@emnapi/runtime@1.11.1':
     dependencies:
